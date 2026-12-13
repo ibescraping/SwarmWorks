@@ -66,6 +66,7 @@ export function BeaconDashboard({ session }: { session: Session | null }) {
   const [missionObjective, setMissionObjective] = useState("");
   const [acceptanceCriteria, setAcceptanceCriteria] = useState("");
   const [priority, setPriority] = useState("2");
+  const [assignedWorkerId, setAssignedWorkerId] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -162,6 +163,7 @@ export function BeaconDashboard({ session }: { session: Session | null }) {
       objective: missionObjective.trim(),
       acceptance_criteria: acceptanceCriteria.trim(),
       priority: Number(priority),
+      worker_id: assignedWorkerId || null,
     });
     setSaving(false);
     if (insertError) {
@@ -172,6 +174,7 @@ export function BeaconDashboard({ session }: { session: Session | null }) {
     setMissionObjective("");
     setAcceptanceCriteria("");
     setPriority("2");
+    setAssignedWorkerId("");
     setShowMissionForm(false);
     toast.success("Mission added to the real Beacon queue.");
     await loadSnapshot();
@@ -319,7 +322,7 @@ export function BeaconDashboard({ session }: { session: Session | null }) {
             <label className="field">Mission title<input required maxLength={160} value={missionTitle} onChange={(event) => setMissionTitle(event.target.value)} placeholder="e.g. Audit owner isolation" /></label>
             <label className="field">Objective<textarea required maxLength={6000} value={missionObjective} onChange={(event) => setMissionObjective(event.target.value)} placeholder="Describe the work and the intended outcome." /></label>
             <label className="field">Acceptance criteria<textarea maxLength={6000} value={acceptanceCriteria} onChange={(event) => setAcceptanceCriteria(event.target.value)} placeholder="Define how the result will be verified." /></label>
-            <label className="field max-w-xs">Priority<select className="node-select" value={priority} onChange={(event) => setPriority(event.target.value)}><option value="1">1 · Highest</option><option value="2">2 · High</option><option value="3">3 · Normal</option><option value="4">4 · Low</option></select></label>
+            <div className="grid gap-3 sm:grid-cols-2"><label className="field">Assigned worker role<select className="node-select" value={assignedWorkerId} onChange={(event) => setAssignedWorkerId(event.target.value)}><option value="">Unassigned</option>{workers.map((worker) => <option key={worker.id} value={worker.id}>{worker.display_name} · {ROLE_LABELS[worker.role] ?? worker.role}</option>)}</select><small>Assignment records responsibility only; unlinked workers do not execute missions.</small></label><label className="field">Priority<select className="node-select" value={priority} onChange={(event) => setPriority(event.target.value)}><option value="1">1 · Highest</option><option value="2">2 · High</option><option value="3">3 · Normal</option><option value="4">4 · Low</option></select></label></div>
             <div className="flex flex-wrap gap-2"><Button type="submit" disabled={saving || !missionTitle.trim() || !missionObjective.trim()}>{saving ? "Saving…" : "Add to queue"}</Button><Button type="button" variant="outline" onClick={() => setShowMissionForm(false)}>Cancel</Button></div>
           </form>
         )}
@@ -333,6 +336,7 @@ export function BeaconDashboard({ session }: { session: Session | null }) {
                   <span className="font-mono text-[9px] text-muted-foreground">P{mission.priority}</span>
                 </div>
                 <p className="mt-2 max-w-4xl whitespace-pre-wrap text-xs leading-6 text-muted-foreground">{mission.objective}</p>
+                {mission.worker_id && <p className="mt-2 text-[10px] text-muted-foreground">Assigned role: {workers.find((worker) => worker.id === mission.worker_id)?.display_name ?? "Unknown worker"} · manual queue assignment</p>}
                 {mission.acceptance_criteria && <p className="mt-2 text-[10px] leading-5 text-muted-foreground">Acceptance: {mission.acceptance_criteria}</p>}
                 <p className="mt-2 flex items-center gap-1 text-[10px] text-muted-foreground"><Clock3 size={12} /> {timestamp(mission.created_at)}</p>
               </div>
