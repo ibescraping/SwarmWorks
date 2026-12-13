@@ -1,14 +1,38 @@
-# BIG5 Beacon — source repository
+# BIG5 Beacon — Lovable Development Control Plane
 
-This repository is the source mirror for the existing Lovable project:
+This is a source snapshot of the existing Lovable project, imported from its committed source state.
+
+## Project provenance
 
 - Lovable project: BIG5 Beacon — Lovable Development Control Plane
-- Lovable project ID: 8f50540a-ed09-4c55-acd5-e67ff7104de0
-- Imported source commit: 24bf2d6fba4623b4658809024e18cada918889d4
-- Source project status at import: `needs_attention / out_of_credits`
+- Lovable project ID: `8f50540a-ed09-4c55-acd5-e67ff7104de0`
+- Imported Lovable commit: `24bf2d6fba4623b4658809024e18cada918889d4`
+- Supabase project reference from the checked-in config: `upciglxdtghufmmfsqvi`
+- Imported into: `ibescraping/SwarmWorks`
 
-The initial import preserves the existing project files as a source snapshot. Lovable-managed database migrations and generated project files are included unchanged as part of that snapshot. Subsequent schema changes must follow `AGENTS.md`.
+## Important Git integration boundary
 
-Environment files and binary assets are excluded from this Git API import. Lovable-managed secrets must remain in Lovable Secrets, never in Git.
+This repository is a source mirror and working copy. Lovable Git Sync creates a new repository when a project is connected; it does not attach an existing repository such as this one. This repo is therefore **not represented as a live Lovable Git Sync connection**.
 
-This repository is not considered connected to Lovable Git Sync until the connection is completed in the Lovable editor.
+To enable Lovable-managed two-way sync, connect GitHub from the Lovable editor and let Lovable create its own linked repository. Changes here can be transferred to that repository after the connection is established.
+
+## Development
+
+The project uses Bun, TanStack Start, React, TypeScript, Supabase and the Lovable AI Gateway.
+
+```sh
+bun install
+bun run dev
+```
+
+Available scripts are defined in `package.json`, including `build`, `lint` and `test`.
+
+## Secrets and excluded assets
+
+- Environment files (including `.env`) are excluded from this import. Configure required values through Lovable-managed Secrets or a local, untracked environment file.
+- The binary `public/favicon.ico` was excluded from this Git API source import.
+- Never commit Supabase service-role keys, AI provider keys, OAuth credentials, node bearer tokens or other secrets.
+
+## Project rules
+
+Read `AGENTS.md` before making changes. In particular, Lovable manages database migrations and generated project files. Do not manually edit `drizzle/` migrations or generated Supabase types.
