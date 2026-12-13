@@ -36,7 +36,7 @@ jobs:
         run: bunx tsc --noEmit
 
       - name: ESLint
-        run: bunx eslint . --rule 'prettier/prettier: off'
+        run: "bunx eslint . --rule 'prettier/prettier: off'"
 
       - name: Unit tests
         run: bun run test
