@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { Activity, ArrowUpRight, Bot, CircleAlert, Clock3, ExternalLink, GitBranch, ListChecks, Plus, RefreshCw, ShieldCheck, Workflow } from "lucide-react";
 import { toast } from "sonner";
@@ -69,8 +69,9 @@ export function BeaconDashboard({ session }: { session: Session | null }) {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
+  const userId = session?.user.id;
   const loadSnapshot = useCallback(async () => {
-    if (!session) return;
+    if (!userId) return;
     setRefreshing(true);
     const [projectResult, workerResult, missionResult, eventResult] = await Promise.all([
       supabase.from("beacon_projects").select("*").order("created_at", { ascending: false }),
@@ -92,7 +93,7 @@ export function BeaconDashboard({ session }: { session: Session | null }) {
     }
     setLoading(false);
     setRefreshing(false);
-  }, [session?.user.id]);
+  }, [userId]);
 
   useEffect(() => {
     if (!session) {
@@ -371,7 +372,7 @@ export function BeaconDashboard({ session }: { session: Session | null }) {
   );
 }
 
-function Metric({ label, value, detail, icon }: { label: string; value: number; detail?: string; icon: React.ReactNode }) {
+function Metric({ label, value, detail, icon }: { label: string; value: number; detail?: string; icon: ReactNode }) {
   return (
     <div className="stat-card">
       <div className="stat-label">{label}{icon}</div>
