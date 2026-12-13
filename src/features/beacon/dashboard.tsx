@@ -137,8 +137,8 @@ export function BeaconDashboard({ session }: { session: Session | null }) {
       lovable_project_id: lovableProjectId.trim(),
       editor_url: editorUrl.trim() || null,
       preview_url: previewUrl.trim() || null,
-      base_commit: CURRENT_PROJECT.commit,
-      latest_commit: CURRENT_PROJECT.commit,
+      base_commit: lovableProjectId.trim() === CURRENT_PROJECT.lovableProjectId ? CURRENT_PROJECT.commit : null,
+      latest_commit: lovableProjectId.trim() === CURRENT_PROJECT.lovableProjectId ? CURRENT_PROJECT.commit : null,
       sync_status: "manual",
     });
     setSaving(false);
@@ -274,7 +274,7 @@ export function BeaconDashboard({ session }: { session: Session | null }) {
               <form onSubmit={registerProject} className="mt-5 border-t border-border pt-4">
                 <div className="grid gap-1 sm:grid-cols-2">
                   <label className="field sm:col-span-2">Display name<input required maxLength={80} value={projectName} onChange={(event) => setProjectName(event.target.value)} /></label>
-                  <label className="field sm:col-span-2">Lovable project ID<input required pattern="[0-9a-fA-F-]{36}" value={lovableProjectId} onChange={(event) => setLovableProjectId(event.target.value)} /></label>
+                  <label className="field sm:col-span-2">Lovable project ID<input required pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}" value={lovableProjectId} onChange={(event) => setLovableProjectId(event.target.value)} /></label>
                   <label className="field">Editor URL<input type="url" value={editorUrl} onChange={(event) => setEditorUrl(event.target.value)} /></label>
                   <label className="field">Preview URL<input type="url" value={previewUrl} onChange={(event) => setPreviewUrl(event.target.value)} /></label>
                 </div>
